@@ -1,0 +1,8 @@
+# ===== Only for your notebooks (cleaning, EDA, model training) =====
+# Keep this OUT of the deployed backend so Render builds stay small and fast.
+-r requirements.txt
+jupyter
+ipykernel
+matplotlib
+seaborn
+plotly

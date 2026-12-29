@@ -1,0 +1,33 @@
+# ===== CareerCompass AI - backend requirements (put in backend/requirements.txt) =====
+# Tested together on Python 3.12. Use Python 3.11 or 3.12.
+
+# --- Web API ---
+fastapi==0.169.1
+uvicorn[standard]==0.58.0
+pydantic==2.14.4
+
+# --- Data + ML ---
+pandas==3.1.2
+numpy==2.5.5
+joblib==1.6.0
+# IMPORTANT: scikit-learn must be the SAME version your notebook used to save
+# models/salary_model.joblib. Check it in your notebook with:
+#     import sklearn; print(sklearn.__version__)
+# then replace the line below with that exact version, e.g. scikit-learn==1.10.0
+scikit-learn==1.8.0
+
+# --- RAG (retrieval) ---
+langchain==1.7.1
+langchain-core==1.9.7
+langchain-community==0.4.2
+langchain-text-splitters==1.2.0
+faiss-cpu==1.16.1
+fastembed==0.10.0
+
+# --- Secrets from .env file ---
+python-dotenv==1.2.5
+
+# --- LLM provider: UNCOMMENT ONLY THE ONE YOU CHOOSE ---
+langchain-groq==1.2.1
+langchain-google-genai==4.6.1
+langchain-anthropic==1.9.3
