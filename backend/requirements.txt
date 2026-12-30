@@ -23,6 +23,7 @@ langchain-community==0.4.2
 langchain-text-splitters==1.2.0
 faiss-cpu==1.16.1
 fastembed==0.10.0
+pypdf==3.9.0
 
 # --- Secrets from .env file ---
 python-dotenv==1.2.5

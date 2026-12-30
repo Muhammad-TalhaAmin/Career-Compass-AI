@@ -1,0 +1,123 @@
+"""Reads knowledge/*.md, splits into chunks, embeds, saves a FAISS index."""
+import os, re
+from pathlib import Path
+from langchain_core.documents import Document
+from langchain_core.embeddings import Embeddings
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_community.vectorstores import FAISS
+from langchain_community.document_loaders import PyPDFLoader
+
+KNOWLEDGE_DIR = Path("knowledge")
+INDEX_DIR = "faiss_index"
+PDF_DIR = KNOWLEDGE_DIR / "pdfs"
+# ---- WEF Future of Jobs Report 2027 (345 pages): choose text pages only ----
+WEF_CORE = [
+    (5, 8),                      # preface and key findings
+    (10, 11),                    # introduction
+    (12, 20),                    # trends driving business transformation
+    (22, 25), (27, 30),          # jobs outlook (growing and declining roles)
+    (34, 38), (42, 44), (46, 47), (49, 49),
+    (53, 54), (57, 58), (60, 62),  # skills outlook and training
+    (64, 64), (69, 69), (72, 73), (75, 75),  # job transitions
+    (79, 79), (82, 84), (86, 96),
+    (98, 99), (101, 102),        # workforce strategies, AI adoption, conclusion
+]
+WEF_PROFILES = [
+    (244, 245),                  # Southern Asia region profile
+    (281, 282),                  # Information and technology services industry
+    (312, 313),                  # Communication and technology cluster
+    (121, 122), (129, 130), (131, 132), (145, 146), (147, 148), (153, 154),
+    (163, 164), (179, 180), (203, 204), (221, 222), (223, 224), (225, 226),
+    # ^ economy profiles: Australia, Brazil, Canada, France, Germany, India,
+    #   Japan, Netherlands, Singapore, UAE, UK, USA
+]
+
+PDF_INFO = {
+    "WEF_Future_of_Jobs_Report_2027.pdf": {
+        "title": "WEF Future of Jobs Report 2027",
+        "source_url": "PASTE the report page link from weforum.org",
+        "pages": WEF_CORE + WEF_PROFILES,
+    },
+    "ai_index_2026_chapter_4_economy.pdf": {
+        "title": "Stanford AI Index 2026, Chapter 4: Economy",
+        "source_url": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+        "pages": [(1, 4), (23, 23), (27, 27), (29, 30), (32, 32),
+                  (34, 35), (39, 40), (42, 42), (44, 44), (49, 54)],
+    },
+    # Short documents: no "pages" key, so every page is indexed
+    "technology_careers_rag_knowledge_base_2026.pdf": {
+        "title": "Technology Careers Knowledge Base 2026",
+        "source_url": "PASTE where this document came from",
+    },
+    "US_ComputerScience.pdf": {
+        "title": "BLS Occupational Outlook Handbook: Computer and Information Research Scientists",
+        "source_url": "PASTE the bls.gov page link you saved it from",
+    },
+    "US_Data_Scientists.pdf": {
+        "title": "BLS Occupational Outlook Handbook: Data Scientists",
+        "source_url": "PASTE the bls.gov page link you saved it from",
+    },
+}
+
+def in_ranges(n, ranges):
+    return any(a <= n <= b for a, b in ranges)
+
+def load_pdfs():
+    docs = []
+    for path in sorted(PDF_DIR.glob("*.pdf")):
+        info = PDF_INFO.get(path.name)
+        if not info:
+            print("skipping (add it to PDF_INFO):", path.name)
+            continue
+        ranges = info.get("pages", [(1, 10**6)])
+        for page in PyPDFLoader(str(path)).load():
+            n = page.metadata["page"] + 1          # n = PDF page number, as in your preview
+            if in_ranges(n, ranges) and len(page.page_content.strip()) >= 150:
+                docs.append(Document(page_content=page.page_content.strip(),
+                    metadata={"title": info["title"], "source_url": info["source_url"],
+                              "file": path.name, "page": n}))
+    return docs
+class LocalEmbeddings(Embeddings):
+    """Small wrapper around fastembed (runs on your CPU, no API key needed).
+    We use fastembed directly because LangChain's FastEmbedEmbeddings wrongly rejects
+    fastembed 0.10.0 (it compares version numbers as text: "0.10.0" < "0.2.0")."""
+
+    def __init__(self, model_name="BAAI/bge-small-en-v1.5"):
+        from fastembed import TextEmbedding
+        self.model = TextEmbedding(model_name=model_name)
+
+    def embed_documents(self, texts):
+        return [v.tolist() for v in self.model.embed(texts)]
+
+    def embed_query(self, text):
+        return next(iter(self.model.query_embed(text))).tolist()
+
+
+def get_embeddings():
+    return LocalEmbeddings()
+
+
+def load_documents():
+    docs = []
+    for path in sorted(KNOWLEDGE_DIR.glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        meta = {"title": path.stem, "source_url": "", "file": path.name}
+        m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+        if m:                                   # read the title/source from the header
+            for line in m.group(1).splitlines():
+                if ":" in line:
+                    k, v = line.split(":", 1)
+                    meta[k.strip()] = v.strip()
+            text = m.group(2)
+        docs.append(Document(page_content=text.strip(), metadata=meta))
+    return docs
+
+
+if __name__ == "__main__":
+    docs = load_documents() + load_pdfs()
+    splitter = RecursiveCharacterTextSplitter(chunk_size=600, chunk_overlap=80)
+    chunks = splitter.split_documents(docs)
+    print(f"{len(docs)} documents -> {len(chunks)} chunks")
+    store = FAISS.from_documents(chunks, get_embeddings())
+    store.save_local(INDEX_DIR)
+    print("index saved to", INDEX_DIR)
