@@ -1,22 +1,35 @@
 import os
+import extras
 from pathlib import Path
 from typing import Optional
-
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+from dotenv import load_dotenv
+import analytics
+from ingest import get_embeddings
+from rag import RagService
 
 BASE_DIR = Path(__file__).parent
 
+load_dotenv()
+
 # ---- load data and model ONCE when the server starts ----
-df = pd.read_csv(BASE_DIR / "data" / "global_ai_jobs_cleaned.csv")
+df = pd.read_csv(BASE_DIR / "Data" / "global_ai_jobs_cleaned.csv")
 model = joblib.load(BASE_DIR / "models" / "salary_model.joblib")
 
 CAT_COLS = ["country", "job_role", "ai_specialization", "experience_level",
             "education_required", "industry", "company_size", "work_mode"]
 OPTIONS = {c: sorted(df[c].unique().tolist()) for c in CAT_COLS}
+OPTIONS["year"] = sorted(int(y) for y in df["year"].unique())
+
+try:
+    rag = RagService.load(str(BASE_DIR / "faiss_index"), get_embeddings())
+except Exception as e:
+    print("RAG disabled:", e)
+    rag = None
 
 app = FastAPI(title="CareerCompass AI API", version="0.1.0")
 
@@ -102,3 +115,16 @@ def predict(req: PredictRequest):
         "note": "Estimate from a model trained on a dataset that appears to be simulated; "
                 "not a guarantee of real-world pay.",
     }
+
+class ChatRequest(BaseModel):
+    question: str = Field(min_length=3, max_length=500)
+    
+extras.register(app, df, BASE_DIR)
+@app.post("/chat")
+def chat(req: ChatRequest):
+    result = analytics.try_answer(req.question, df, OPTIONS)
+    if result:
+        return result
+    if rag is None:
+        raise HTTPException(status_code=503, detail="Knowledge base is not available. Run ingest.py first.")
+    return rag.answer(req.question)

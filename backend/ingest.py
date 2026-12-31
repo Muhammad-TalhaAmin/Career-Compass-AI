@@ -35,8 +35,8 @@ WEF_PROFILES = [
 PDF_INFO = {
     "WEF_Future_of_Jobs_Report_2027.pdf": {
         "title": "WEF Future of Jobs Report 2027",
-        "source_url": "PASTE the report page link from weforum.org",
-        "pages": WEF_CORE + WEF_PROFILES,
+        "source_url": "https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2027.pdf",
+        "pages": WEF_CORE + [(244, 245), (281, 282), (312, 313)],   # drop the country profiles,
     },
     "ai_index_2026_chapter_4_economy.pdf": {
         "title": "Stanford AI Index 2026, Chapter 4: Economy",
@@ -51,11 +51,11 @@ PDF_INFO = {
     },
     "US_ComputerScience.pdf": {
         "title": "BLS Occupational Outlook Handbook: Computer and Information Research Scientists",
-        "source_url": "PASTE the bls.gov page link you saved it from",
+        "source_url": "https://www.bls.gov/ooh/computer-and-information-technology/home.htm",
     },
     "US_Data_Scientists.pdf": {
         "title": "BLS Occupational Outlook Handbook: Data Scientists",
-        "source_url": "PASTE the bls.gov page link you saved it from",
+        "source_url": "https://www.bls.gov/ooh/math/data-scientists.htm?src_trk=em661b6554223363.981022152021289871&utm_source=chatgpt.com",
     },
 }
 

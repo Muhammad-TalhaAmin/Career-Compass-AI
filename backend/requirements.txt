@@ -13,8 +13,10 @@ joblib==1.6.0
 # IMPORTANT: scikit-learn must be the SAME version your notebook used to save
 # models/salary_model.joblib. Check it in your notebook with:
 #     import sklearn; print(sklearn.__version__)
-# then replace the line below with that exact version, e.g. scikit-learn==1.10.0
+# then replace the line below with that exact version, e.g. 
+
 scikit-learn==1.8.0
+# scikit-learn
 
 # --- RAG (retrieval) ---
 langchain==1.7.1
@@ -23,12 +25,14 @@ langchain-community==0.4.2
 langchain-text-splitters==1.2.0
 faiss-cpu==1.16.1
 fastembed==0.10.0
-pypdf==3.9.0
+
+# --- Reading PDFs (used by ingest.py, imported when the server starts) ---
+pypdf==6.21.4
 
 # --- Secrets from .env file ---
 python-dotenv==1.2.5
 
 # --- LLM provider: UNCOMMENT ONLY THE ONE YOU CHOOSE ---
 langchain-groq==1.2.1
-langchain-google-genai==4.6.1
-langchain-anthropic==1.9.3
+# langchain-google-genai==4.6.1
+# langchain-anthropic==1.9.3

@@ -1,0 +1,67 @@
+{
+  "models": [
+    {
+      "model": "Baseline (mean)",
+      "mae": 35420.631,
+      "rmse": 43830.922,
+      "r2": -0.0
+    },
+    {
+      "model": "Linear Regression",
+      "mae": 11794.701,
+      "rmse": 15001.094,
+      "r2": 0.883
+    },
+    {
+      "model": "Random Forest",
+      "mae": 9440.057,
+      "rmse": 12080.203,
+      "r2": 0.924
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "experience_years",
+      "importance": 0.564
+    },
+    {
+      "feature": "country_India",
+      "importance": 0.1544
+    },
+    {
+      "feature": "country_Brazil",
+      "importance": 0.1277
+    },
+    {
+      "feature": "job_role_Data Analyst",
+      "importance": 0.0672
+    },
+    {
+      "feature": "country_USA",
+      "importance": 0.0426
+    },
+    {
+      "feature": "country_Singapore",
+      "importance": 0.0111
+    },
+    {
+      "feature": "job_role_Research Scientist",
+      "importance": 0.0088
+    },
+    {
+      "feature": "country_Australia",
+      "importance": 0.0043
+    },
+    {
+      "feature": "experience_level_Mid",
+      "importance": 0.004
+    },
+    {
+      "feature": "country_Canada",
+      "importance": 0.0036
+    }
+  ],
+  "train_size": 72000,
+  "test_size": 18000,
+  "note": "Dataset appears simulated; estimates are not real-world guarantees."
+}
