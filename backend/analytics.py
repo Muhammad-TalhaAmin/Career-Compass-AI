@@ -5,7 +5,7 @@ ALIASES = {
     "country": {"USA": ["united states", "america", "usa"],
                 "UK": ["united kingdom", "britain", "uk"],
                 "UAE": ["united arab emirates", "emirates", "uae"]},
-    "experience_level": {"Entry": [r"experience(?: levels?)?|levels?", "junior", "fresher"],
+    "experience_level": {"Entry": [r"entry(?:[- ]level)?", "junior", "fresher"],
                          "Mid": [r"mid(?:[- ]level)?"], "Senior": ["senior"], "Lead": ["lead"]},
     "work_mode": {"Onsite": [r"on[- ]?site"]},
 }
@@ -16,7 +16,7 @@ DIM_WORDS = {
     "ai_specialization": r"speciali[sz]ations?|fields?",
     "company_size": r"company sizes?",
     "work_mode": r"work modes?",
-    "experience_level": r"experience levels?|levels?",
+    "experience_level": r"experience(?: levels?)?|levels?",
     "education_required": r"education(?: levels?)?|degrees?",
 }
 DIM_LABEL = {"country": "country", "job_role": "job role", "industry": "industry",

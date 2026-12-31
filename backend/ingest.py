@@ -47,7 +47,7 @@ PDF_INFO = {
     # Short documents: no "pages" key, so every page is indexed
     "technology_careers_rag_knowledge_base_2026.pdf": {
         "title": "Technology Careers Knowledge Base 2026",
-        "source_url": "PASTE where this document came from",
+        "source_url": "https://github.com/Muhammad-TalhaAmin/Career-Compass-AI/blob/main/backend/knowledge/pdfs/technology_careers_rag_knowledge_base_2026.pdf",
     },
     "US_ComputerScience.pdf": {
         "title": "BLS Occupational Outlook Handbook: Computer and Information Research Scientists",
