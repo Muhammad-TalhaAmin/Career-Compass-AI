@@ -57,6 +57,27 @@ PDF_INFO = {
         "title": "BLS Occupational Outlook Handbook: Data Scientists",
         "source_url": "https://www.bls.gov/ooh/math/data-scientists.htm?src_trk=em661b6554223363.981022152021289871&utm_source=chatgpt.com",
     },
+        # ---- Pakistan job market ----
+    "pk_pasha_skills_2025.pdf": {
+        "title": "P@SHA Skills Survey 2025 (Pakistan IT industry)",
+        "source_url": "https://www.pasha.org.pk/pasha-publication/skills-development/",
+        "pages": [(9, 11), (13, 19), (21, 22), (26, 28), (30, 31)],
+    },
+    "pk_it_profile_2026.pdf": {
+        "title": "Pakistan IT/ICT Sector Profile 2026",
+        "source_url": "https://business.gov.pk/wp-content/uploads/2026/08/3.-Information-Technology-Sector-Profile-final.pdf",
+        "pages": [(6, 10), (13, 13)],
+    },
+    "pk_job_ads_2023.pdf": {
+        "title": "Pakistan IT Job Ads, 2023 LinkedIn data (preprint, not peer-reviewed)",
+        "source_url": "https://doi.org/10.20944/preprints202609.0274.v2",
+        "pages": [(6, 13), (15, 15)],
+    },
+    "pk_worldbank_2019.pdf": {
+        "title": "World Bank: Pakistani Online Job Portal Analysis (2019, older data)",
+        "source_url": "https://doi.org/10.1596/1813-9450-9063",
+        "pages": [(2, 2), (12, 13), (15, 15), (22, 23), (31, 33), (35, 35)],
+    },
 }
 
 def in_ranges(n, ranges):
