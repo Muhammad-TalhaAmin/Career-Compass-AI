@@ -40,6 +40,7 @@ The dataset contains **90,000 records**, **35 columns**, **12 countries**, **8 j
 | **EDA** | Explore distributions, country comparisons, experience trends, correlations, and work-mode effects |
 | **Salary Predictor** | Enter career attributes and receive an estimated USD salary |
 | **Career Assistant** | Ask AI career questions and receive answers with retrieved source references |
+| **Career Roadmap Maker** | Generate an interactive, source-cited learning roadmap for any role listed in the technology careers PDF and track completed stages |
 | **Numeric Questions** | Get dataset calculations through analytics instead of model guesswork |
 | **Interactive Tables** | Search and sort filtered job records |
 
@@ -59,6 +60,16 @@ salary summaries and role counts, `/stats/distribution` provides the full salary
 salary quartiles, and `/stats/correlation` calculates numeric correlations. Correlation is
 descriptive and may include salary-related outcomes; it is not a causal or model-importance
 measure.
+
+Career roadmap roles are read from the career-family table in
+`backend/knowledge/pdfs/technology_careers_rag_knowledge_base_2026.pdf`. `GET /roadmap/roles`
+returns those source-derived choices; `POST /roadmap` accepts `{"role": "<listed role>"}`
+and returns stages, prerequisite edges, suggested projects, retrieved learning links, and
+PDF page references. The endpoint uses the existing FAISS index and Groq configuration,
+and does not assign durations unless the source supports them. Roadmap completion is saved
+in the browser for the selected role. For deployment, set `VITE_API_URL` to the FastAPI
+service and include the Vercel site origin in backend `ALLOWED_ORIGINS`; keep `GROQ_API_KEY`
+only in the backend environment.
 
 <details>
 <summary><b>Try these example questions</b></summary>
@@ -105,9 +116,9 @@ flowchart TB
 | Data analysis | Python, Pandas, NumPy | Cleaning, statistics, feature preparation |
 | Visualization | Matplotlib, Seaborn | 10+ analytical EDA charts |
 | Machine learning | Scikit-learn | Linear Regression baseline and salary prediction |
-| Retrieval | LangChain, FAISS | Career-document retrieval and source citation |
-| Backend | FastAPI | Data APIs, analytics, prediction, and RAG endpoints |
-| Frontend | React, Recharts | Filters, KPIs, charts, tables, prediction form, chat |
+| Retrieval | LangChain, FAISS | Career-document retrieval, source citation, and roadmap context |
+| Backend | FastAPI | Data APIs, analytics, prediction, chat, and roadmap generation |
+| Frontend | React, Recharts, React Flow | Filters, dashboards, prediction, chat, and interactive roadmaps |
 | Deployment | Docker, Render | Containerized backend and hosted frontend/backend |
 
 ---

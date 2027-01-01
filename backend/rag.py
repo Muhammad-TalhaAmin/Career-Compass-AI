@@ -34,19 +34,20 @@ class RateLimiter:
         return True
 
 
-_llm = None
+_llms = {}
 
 
-def get_llm():
+def get_llm(max_tokens=800):
     """Created on first use. Returns None if no API key is configured."""
-    global _llm
-    if _llm is None and os.getenv("GROQ_API_KEY"):
+    if max_tokens not in _llms and os.getenv("GROQ_API_KEY"):
         from langchain_groq import ChatGroq
         model = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
         extra = {"reasoning_effort": "low"} if "gpt-oss" in model else {}   # keep thinking short
         # max_tokens also covers the model's hidden reasoning, so leave room for the answer
-        _llm = ChatGroq(model=model, temperature=0, max_tokens=800, timeout=30, max_retries=1, **extra)
-    return _llm
+        _llms[max_tokens] = ChatGroq(
+            model=model, temperature=0, max_tokens=max_tokens, timeout=30, max_retries=1, **extra
+        )
+    return _llms.get(max_tokens)
 
 
 def tidy_citations(text):
@@ -77,6 +78,14 @@ class RagService:
     def retrieve(self, question):
         hits = self.store.similarity_search_with_score(question, k=self.k)
         return [(d, float(s)) for d, s in hits if s <= self.max_distance]
+
+    def retrieve_from_file(self, question, file_name, k=None):
+        hits = self.store.similarity_search_with_score(question, k=k or self.k)
+        return [
+            (document, float(distance))
+            for document, distance in hits
+            if document.metadata.get("file") == file_name and float(distance) <= self.max_distance
+        ]
 
     @staticmethod
     def _sources(hits):

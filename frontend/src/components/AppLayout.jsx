@@ -74,11 +74,13 @@ export default function AppLayout() {
     '/explore': 'Explore Data',
     '/assistant': 'AI Career Assistant',
     '/predict': 'Salary predictor',
+    '/roadmap': 'Career roadmap',
   }[location.pathname] || 'Overview'
   const pageIntro = {
     '/': 'Explore salary patterns across the job dataset used to train the model.',
     '/explore': 'Browse and compare observed AI job records from the training dataset.',
     '/predict': 'Estimate salary with the same model trained on the dashboard dataset.',
+    '/roadmap': 'Build a practical learning path grounded in the technology careers knowledge base.',
   }[location.pathname] || 'Explore compensation patterns in the training dataset.'
   const health = useApi('/health')
 
@@ -111,6 +113,9 @@ export default function AppLayout() {
           </NavLink>
           <NavLink to="/predict" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
             <span className="nav-icon" aria-hidden="true">↗</span>Predict salary
+          </NavLink>
+          <NavLink to="/roadmap" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+            <span className="nav-icon" aria-hidden="true">⌁</span>Career roadmap
           </NavLink>
         </nav>
         <div className="sidebar-foot">
@@ -147,7 +152,7 @@ export default function AppLayout() {
                   {health.loading ? 'Checking API…' : health.error ? 'API unavailable' : 'Connected to API'}
                 </div>
               </div>
-              {location.pathname !== '/predict' && <FilterBar />}
+              {location.pathname !== '/predict' && location.pathname !== '/roadmap' && <FilterBar />}
             </>
           )}
           <Outlet />

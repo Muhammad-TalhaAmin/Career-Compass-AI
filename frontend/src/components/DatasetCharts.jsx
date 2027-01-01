@@ -10,7 +10,10 @@ const currency = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 0,
 })
 
-const roleColors = ['#6958e8', '#19a99a', '#e3a32f', '#df6787', '#4a83df', '#8e65ca', '#67a34b', '#d97536']
+const roleColors = [
+  'var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)',
+  'var(--chart-5)', 'var(--chart-6)', 'var(--chart-7)', 'var(--chart-8)',
+]
 
 function ChartCard({ title, eyebrow, detail, children, className = '' }) {
   return (
@@ -90,7 +93,7 @@ function RoleSalary({ request }) {
               <Tooltip formatter={(value, name) => [currency.format(value), name]} />
               <Legend wrapperStyle={{ fontSize: 10, color: 'var(--text)' }} />
               <Bar dataKey="avg_salary" name="Average" fill="var(--accent)" radius={[0, 4, 4, 0]} maxBarSize={12} />
-              <Bar dataKey="median_salary" name="Median" fill="#24a89b" radius={[0, 4, 4, 0]} maxBarSize={12} />
+              <Bar dataKey="median_salary" name="Median" fill="var(--accent-teal)" radius={[0, 4, 4, 0]} maxBarSize={12} />
             </BarChart>
           </ResponsiveContainer>
         </div>

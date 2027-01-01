@@ -1,7 +1,9 @@
+import logging
 import os
-import extras
 from pathlib import Path
 from typing import Optional
+
+import extras
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
@@ -9,12 +11,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 import analytics
-from ingest import get_embeddings
+from ingest import PDF_INFO, get_embeddings
 from rag import RagService
+from roadmap import CareerRoadmapService, RoadmapServiceError
 
 BASE_DIR = Path(__file__).parent
 
 load_dotenv()
+logger = logging.getLogger(__name__)
 
 # ---- load data and model ONCE when the server starts ----
 df = pd.read_csv(BASE_DIR / "Data" / "global_ai_jobs_cleaned.csv")
@@ -33,6 +37,16 @@ try:
 except Exception as e:
     print("RAG disabled:", e)
     rag = None
+
+CAREER_GUIDE_FILE = "technology_careers_rag_knowledge_base_2026.pdf"
+try:
+    roadmaps = CareerRoadmapService(
+        rag,
+        BASE_DIR / "knowledge" / "pdfs" / CAREER_GUIDE_FILE,
+    )
+except Exception:
+    logger.exception("Career roadmap service could not read the career-guide PDF")
+    roadmaps = None
 
 app = FastAPI(title="CareerCompass AI API", version="0.1.0")
 
@@ -122,6 +136,34 @@ def predict(req: PredictRequest):
 class ChatRequest(BaseModel):
     question: str = Field(min_length=3, max_length=500)
     
+
+class RoadmapRequest(BaseModel):
+    role: str = Field(min_length=2, max_length=100)
+
+
+@app.get("/roadmap/roles")
+def roadmap_roles():
+    if roadmaps is None:
+        raise HTTPException(status_code=503, detail="The career-guide PDF is not available.")
+    return {
+        "roles": roadmaps.roles,
+        "source": {
+            "title": PDF_INFO[CAREER_GUIDE_FILE]["title"],
+            "source_url": PDF_INFO[CAREER_GUIDE_FILE]["source_url"],
+        },
+    }
+
+
+@app.post("/roadmap")
+def career_roadmap(req: RoadmapRequest):
+    if roadmaps is None:
+        raise HTTPException(status_code=503, detail="The career-guide PDF is not available.")
+    try:
+        return roadmaps.generate(req.role)
+    except RoadmapServiceError as error:
+        raise HTTPException(status_code=error.status_code, detail=error.detail) from error
+
+
 extras.register(
     app,
     df,

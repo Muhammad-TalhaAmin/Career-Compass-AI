@@ -351,8 +351,20 @@ export default function AssistantPage() {
             {invalidLength ? 'Enter at least 3 characters · ' : 'Enter to send · Shift+Enter for a new line · '}
             {question.length}/500
           </span>
-          <button className="send-button" type="submit" disabled={sending || normalizedLength < 3 || normalizedLength > 500}>
-            {sending ? 'Thinking…' : 'Send'} <span aria-hidden="true">↑</span>
+          <button
+            className="send-button"
+            type="submit"
+            disabled={sending || normalizedLength < 3 || normalizedLength > 500}
+            aria-label={sending ? 'Sending message' : 'Send message'}
+            title={sending ? 'Sending message' : 'Send message'}
+          >
+            {sending ? (
+              <span className="send-button-spinner" aria-hidden="true" />
+            ) : (
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 19V5M6 11l6-6 6 6" />
+              </svg>
+            )}
           </button>
         </div>
       </form>

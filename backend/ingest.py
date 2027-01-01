@@ -6,6 +6,7 @@ from langchain_core.embeddings import Embeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
 from langchain_community.document_loaders import PyPDFLoader
+from pypdf import PdfReader
 
 KNOWLEDGE_DIR = Path("knowledge")
 INDEX_DIR = "faiss_index"
@@ -132,6 +133,64 @@ def load_documents():
             text = m.group(2)
         docs.append(Document(page_content=text.strip(), metadata=meta))
     return docs
+
+
+def load_career_roles(pdf_path):
+    """Read the role names from the career-family table in the source PDF."""
+    reader = PdfReader(str(pdf_path))
+    page = reader.pages[1]
+    text = page.extract_text(extraction_mode="layout") or ""
+    lines = text.splitlines()
+    header = next(
+        (line for line in lines if "Career family" in line and "Typical roles" in line and "Main purpose" in line),
+        None,
+    )
+    if header is None:
+        raise ValueError("The career-family role table could not be found in the knowledge-base PDF.")
+
+    roles_start = header.index("Typical roles")
+    purpose_start = header.index("Main purpose")
+    role_rows = []
+    current_row = []
+    for line in lines[lines.index(header) + 1:]:
+        if "Educational guide" in line or "Page 2" in line:
+            break
+        if not line.strip():
+            if current_row:
+                role_rows.append(" ".join(current_row))
+                current_row = []
+            continue
+        role = line[roles_start:purpose_start].strip()
+        if role:
+            current_row.append(role)
+    if current_row:
+        role_rows.append(" ".join(current_row))
+
+    raw_roles = [
+        role.strip()
+        for row in role_rows
+        for role in re.split(r",\s*", row)
+        if role.strip()
+    ]
+    labels = []
+    for raw_role in raw_roles:
+        words = re.sub(r"\s+", " ", raw_role).strip().title()
+        words = re.sub(r"\bAi\b", "AI", words)
+        words = re.sub(r"\bGenai\b", "GenAI", words)
+        words = re.sub(r"\bMl\b", "ML", words)
+        words = re.sub(r"\bBi\b", "BI", words)
+        words = re.sub(r"\bQa\b", "QA", words)
+        words = re.sub(r"\bDevops\b", "DevOps", words)
+        words = re.sub(r"\s*/\s*", " / ", words)
+        if words == "Software Developer" and "Software Engineer" in (
+            reader.pages[22].extract_text() or ""
+        ):
+            words = "Software Engineer / Developer"
+        if words:
+            labels.append(words)
+    if not labels:
+        raise ValueError("No career roles were extracted from the knowledge-base PDF.")
+    return labels
 
 
 if __name__ == "__main__":
