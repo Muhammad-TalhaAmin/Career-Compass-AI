@@ -43,6 +43,23 @@ The dataset contains **90,000 records**, **35 columns**, **12 countries**, **8 j
 | **Numeric Questions** | Get dataset calculations through analytics instead of model guesswork |
 | **Interactive Tables** | Search and sort filtered job records |
 
+### Dashboard data and model contract
+
+The training notebook and running API both load `backend/Data/global_ai_jobs_cleaned.csv`
+(90,000 rows, 35 columns). The Random Forest regressor predicts `salary_usd` from these
+nine model inputs: `country`, `job_role`, `experience_level`, `ai_specialization`,
+`education_required`, `industry`, `company_size`, `work_mode`, and integer
+`experience_years`. The predictor obtains its feature names, category choices, and
+numeric validation bounds from `GET /model-info`; it sends those fields to `POST /predict`.
+The response is a salary estimate in USD, not a class probability or confidence score.
+
+Dashboard visualizations query the same filtered API dataframe: `/stats/group` provides
+salary summaries and role counts, `/stats/distribution` provides the full salary histogram,
+`/stats/scatter` returns a reproducible sample of real records, `/stats/boxplot` provides
+salary quartiles, and `/stats/correlation` calculates numeric correlations. Correlation is
+descriptive and may include salary-related outcomes; it is not a causal or model-importance
+measure.
+
 <details>
 <summary><b>Try these example questions</b></summary>
 

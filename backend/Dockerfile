@@ -1,4 +1,4 @@
-FROM mirror.gcr.io/library/python:3.12-slim
+FROM python:3.12-slim
 WORKDIR /app
 ENV FASTEMBED_CACHE_PATH=/app/model_cache
 

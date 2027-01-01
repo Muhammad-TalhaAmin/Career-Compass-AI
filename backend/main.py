@@ -22,6 +22,9 @@ model = joblib.load(BASE_DIR / "models" / "salary_model.joblib")
 
 CAT_COLS = ["country", "job_role", "ai_specialization", "experience_level",
             "education_required", "industry", "company_size", "work_mode"]
+EXPERIENCE_YEARS_MIN = 0
+EXPERIENCE_YEARS_MAX = 40
+PREDICTION_TARGET = "salary_usd"
 OPTIONS = {c: sorted(df[c].unique().tolist()) for c in CAT_COLS}
 OPTIONS["year"] = sorted(int(y) for y in df["year"].unique())
 
@@ -62,7 +65,7 @@ class PredictRequest(BaseModel):
     industry: str
     company_size: str
     work_mode: str
-    experience_years: int = Field(ge=0, le=40)
+    experience_years: int = Field(ge=EXPERIENCE_YEARS_MIN, le=EXPERIENCE_YEARS_MAX)
 
 
 # ---------- endpoints ----------
@@ -119,7 +122,14 @@ def predict(req: PredictRequest):
 class ChatRequest(BaseModel):
     question: str = Field(min_length=3, max_length=500)
     
-extras.register(app, df, BASE_DIR)
+extras.register(
+    app,
+    df,
+    BASE_DIR,
+    model,
+    PREDICTION_TARGET,
+    {"experience_years": {"min": EXPERIENCE_YEARS_MIN, "max": EXPERIENCE_YEARS_MAX}},
+)
 @app.post("/chat")
 def chat(req: ChatRequest):
     result = analytics.try_answer(req.question, df, OPTIONS)
