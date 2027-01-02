@@ -108,7 +108,9 @@ export default function AppLayout() {
     <div className={`app-shell${isAssistant ? ' chat-shell' : ''}`}>
       <aside className="sidebar">
         <NavLink className="brand" to="/" aria-label="CareerCompass AI home">
-          <span className="brand-mark">C</span>
+          <span className="brand-mark">
+            <img className="brand-logo" src="/favicon.svg" alt="" />
+          </span>
           <span>CareerCompass<span className="brand-ai"> AI</span></span>
         </NavLink>
         <p className="nav-label">Workspace</p>
@@ -171,7 +173,9 @@ export default function AppLayout() {
           )}
           <Outlet />
         </div>
-        <footer className="page-footer">CareerCompass AI <span>·</span> Career data, made clearer.</footer>
+        <footer className="page-footer">
+          CareerCompass AI <span>·</span> Career data, made clearer. <span>·</span> Created by M. Talha Amin
+        </footer>
       </main>
     </div>
   )
