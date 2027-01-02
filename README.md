@@ -87,29 +87,31 @@ only in the backend environment.
 ## Architecture
 
 ```mermaid
-%%{init: {theme: 'base', themeVariables: {fontSize: '18px'}, flowchart: {nodeSpacing: 60, rankSpacing: 90}}}%%
+
 flowchart TB
-    subgraph DATA[Data and analytics pipeline]
+    subgraph DATA["Data and Analytics Pipeline"]
         direction LR
-        A[Kaggle CSV] --> B[Pandas cleaning] --> C[Clean dataset]
-        C --> D[EDA and statistics]
-        C --> E[Salary prediction<br/>Scikit-learn]
+        A["Kaggle CSV"] --> B["Pandas Cleaning"] --> C["Clean Dataset"]
+        C --> D["EDA and Statistics"]
+        C --> E["Salary Prediction (Scikit-learn)"]
     end
 
-    subgraph KNOWLEDGE[Career knowledge pipeline]
+    subgraph KNOWLEDGE["Career Knowledge Pipeline"]
         direction LR
-        F[Career documents] --> G[Chunking and embeddings] --> H[FAISS vector store] --> J[RAG assistant]
+        F["Career Documents"] --> G["Chunking and Embeddings"] --> H["FAISS Vector Store"] --> J["RAG Assistant"]
     end
 
-    subgraph APP[Application]
+    subgraph APP["Application"]
         direction LR
-        I[FastAPI<br/>analytics, prediction, and RAG APIs] --> K[React dashboard] --> L[Recharts<br/>interactive visualizations]
+        I["FastAPI: Analytics, Prediction, and RAG APIs"] --> K["React Dashboard"] --> L["Recharts: Interactive Visualizations"]
     end
 
     D --> I
     E --> I
     J --> I
 ```
+
+---
 
 | Layer | Technology | Purpose |
 |---|---|---|

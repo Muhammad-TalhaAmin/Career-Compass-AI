@@ -29,7 +29,7 @@ SALARY_WORDS = re.compile(r"\b(salary|salaries|pay|pays|paid|paying|earn|earns|e
 METRIC = re.compile(r"\b(average|mean|median|how many|number of|count|total|highest|lowest|most|least|top|best|worst|maximum|minimum|range)\b")
 SUPER_HI = re.compile(r"\b(most|highest|best|top|maximum|max|best-paid|highest-paying)\b")
 SUPER_LO = re.compile(r"\b(lowest|least|worst|minimum|min|lowest-paying)\b")
-COMPARE = re.compile(r"\b(change|affect|impact|differ|difference|differences|compare|comparison|versus|vs|matter|influence|by)\b")
+COMPARE = re.compile(r"\b(change|affect|impact|differ|difference|differencesless|less|more|compare|comparison|versus|vs|matter|influence|by)\b")
 COUNT = re.compile(r"\b(how many|number of|count)\b")
 
 SOURCE = {"title": "Dataset analytics (computed live from the cleaned dataset)",
@@ -112,7 +112,8 @@ def try_answer(question, df, options):
 
     # 1) ranking or comparison across the groups of one category
     group_dim = dim_word
-    if group_dim is None and filters and COMPARE.search(q) and not SUPER_HI.search(q) and not SUPER_LO.search(q):
+    versus = re.search(r"\b(pay|pays|paid|earn|earns) (less|more)\b", q)
+    if (group_dim is None or versus) and filters and COMPARE.search(q) and not SUPER_HI.search(q) and not SUPER_LO.search(q):
         group_dim = next(iter(filters))
         data = _apply(df, {k: v for k, v in filters.items() if k != group_dim})
     if group_dim and (SUPER_HI.search(q) or SUPER_LO.search(q) or COMPARE.search(q) or METRIC.search(q)):
@@ -137,3 +138,18 @@ def try_answer(question, df, options):
     value = getattr(data["salary_usd"], stat)()
     return {"route": "analytics", "sources": [SOURCE], "data": None,
             "answer": f"The {stat_word} salary{_scope(filters)} in the dataset is {_money(value)} (based on {n:,} records)."}
+
+def interpret(result):
+    data = result.get("data") if result else None
+    if not data or len(data["values"]) < 2:
+        return result
+    pairs = sorted(zip(data["labels"], data["values"]), key=lambda p: p[1])
+    (low, lv), (high, hv) = pairs[0], pairs[-1]
+    gap = (hv - lv) / lv * 100
+    label = DIM_LABEL[data["group_by"]]
+    if gap < 5:
+        note = f"the difference is small ({gap:.1f}%), so {label} alone makes little difference to salary here."
+    else:
+        note = f"{high} is highest at {_money(hv)}, {gap:.0f}% above {low}, the lowest at {_money(lv)}."
+    result["answer"] += f"\n\nWhat this means: {note} This is a pattern in the data, not proof of cause."
+    return result

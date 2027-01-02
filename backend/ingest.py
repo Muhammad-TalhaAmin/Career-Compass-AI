@@ -58,6 +58,10 @@ PDF_INFO = {
         "title": "BLS Occupational Outlook Handbook: Data Scientists",
         "source_url": "https://www.bls.gov/ooh/math/data-scientists.htm?src_trk=em661b6554223363.981022152021289871&utm_source=chatgpt.com",
     },
+        "UWB-Interview-Preperation-Guide.pdf": {
+        "title": "University of Washington Bothell: Interview Preparation Guide",
+        "source_url": "https://www.uwb.edu/career-services/wp-content/uploads/sites/41/2026/09/UWB-Interview-Preperation-Guide.pdf",
+    },
         # ---- Pakistan job market ----
     "pk_pasha_skills_2025.pdf": {
         "title": "P@SHA Skills Survey 2025 (Pakistan IT industry)",
