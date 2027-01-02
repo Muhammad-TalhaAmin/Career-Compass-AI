@@ -174,7 +174,8 @@ extras.register(
 )
 @app.post("/chat")
 def chat(req: ChatRequest):
-    result = analytics.interpret(analytics.try_answer(req.question, df, OPTIONS))
+    result = None if "cost of living" in req.question.lower() else analytics.interpret(
+    analytics.try_answer(req.question, df, OPTIONS))
     if result:
         return result
     if rag is None:

@@ -11,7 +11,8 @@ NO_INFO = "I don't have enough information in my sources to answer that."
 SYSTEM_PROMPT = """You are CareerCompass AI, an assistant about careers in AI and data science.
 Answer ONLY from the numbered context passages below.
 Rules:
-- If the context does not contain the answer, reply exactly: "I don't have enough information in my sources to answer that."
+- If any passage is relevant, answer using what it says, even if it is brief, informal or only covers part of the question. Mention when figures are unofficial estimates.
+- Only if no passage is related to the question, reply exactly: "I don't have enough information in my sources to answer that."
 - For "which is better" questions, compare what the passages say about each option and state what that suggests.
 - If the passages answer only part of a question, answer that part and say what is missing.
 - Cite the passages you use with plain square brackets like [1] or [2] right after the claim, at most once per passage per sentence. Do not use any other citation format.
@@ -104,7 +105,6 @@ class RagService:
         if not hits:                                   # nothing close enough: do NOT call the LLM
             return {"route": "knowledge", "answer": NO_INFO, "sources": []}
         sources = self._sources(hits)
-
         llm = get_llm()
         if llm is None:
             return {"route": "knowledge", "sources": sources,

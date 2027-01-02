@@ -29,7 +29,7 @@ SALARY_WORDS = re.compile(r"\b(salary|salaries|pay|pays|paid|paying|earn|earns|e
 METRIC = re.compile(r"\b(average|mean|median|how many|number of|count|total|highest|lowest|most|least|top|best|worst|maximum|minimum|range)\b")
 SUPER_HI = re.compile(r"\b(most|highest|best|top|maximum|max|best-paid|highest-paying)\b")
 SUPER_LO = re.compile(r"\b(lowest|least|worst|minimum|min|lowest-paying)\b")
-COMPARE = re.compile(r"\b(change|affect|impact|differ|difference|differencesless|less|more|compare|comparison|versus|vs|matter|influence|by)\b")
+COMPARE = re.compile(r"\b(change|affect|impact|differ|difference|differences|less|more|compare|comparison|versus|vs|matter|influence|by)\b")
 COUNT = re.compile(r"\b(how many|number of|count)\b")
 
 SOURCE = {"title": "Dataset analytics (computed live from the cleaned dataset)",
