@@ -11,6 +11,7 @@ import {
 import '@xyflow/react/dist/style.css'
 import './CareerRoadmap.css'
 import { apiRequest } from '../api/client'
+import Icon from '../components/Icon'
 
 function readProgress(role) {
   try {
@@ -294,7 +295,7 @@ export default function CareerRoadmapPage() {
     <section className="roadmap-page" aria-label="Career roadmap generator">
       <header className="roadmap-hero">
         <div className="roadmap-hero-copy">
-          <div className="roadmap-hero-icon" aria-hidden="true">⌁</div>
+          <div className="roadmap-hero-icon"><Icon name="route" size={22} /></div>
           <p className="eyebrow">A learning path grounded in career research</p>
           <h1>Build your next career move, one stage at a time.</h1>
           <p className="roadmap-hero-description">
@@ -381,9 +382,12 @@ export default function CareerRoadmapPage() {
           <div className="roadmap-workspace">
             <section className="roadmap-flow-panel" aria-label={`${roadmap.role} learning stages`}>
               <div className="roadmap-panel-heading">
-                <div>
-                  <p className="eyebrow">Interactive learning map</p>
-                  <h2>Follow the connections</h2>
+                <div className="section-title-group">
+                  <span className="section-icon"><Icon name="route" /></span>
+                  <div>
+                    <p className="eyebrow">Interactive learning map</p>
+                    <h2>Follow the connections</h2>
+                  </div>
                 </div>
                 <button
                   type="button"

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { apiRequest } from '../api/client'
+import Icon from '../components/Icon'
 import RequestState from '../components/RequestState'
 import useApi from '../hooks/useApi'
 
@@ -21,8 +22,13 @@ function ModelSummary({ info }) {
   return (
     <section className="model-summary panel" aria-label="Model evaluation">
       <div>
-        <p className="eyebrow">Held-out test results</p>
-        <h2>Random Forest</h2>
+        <div className="section-title-group">
+          <span className="section-icon"><Icon name="model" /></span>
+          <div>
+            <p className="eyebrow">Held-out test results</p>
+            <h2>Random Forest</h2>
+          </div>
+        </div>
         <p className="model-summary-note">{info.train_size?.toLocaleString('en-US')} training rows · {info.test_size?.toLocaleString('en-US')} test rows</p>
       </div>
       <div className="model-metrics">
@@ -74,9 +80,12 @@ function PredictionForm({ info }) {
     <div className="prediction-layout">
       <form className="prediction-form panel" onSubmit={submitPrediction}>
         <div className="prediction-form-heading">
-          <div>
-            <p className="eyebrow">Model inputs</p>
-            <h2>Describe the role</h2>
+          <div className="section-title-group">
+            <span className="section-icon"><Icon name="briefcase" /></span>
+            <div>
+              <p className="eyebrow">Model inputs</p>
+              <h2>Describe the role</h2>
+            </div>
           </div>
           <span className="model-type-tag">Regression · USD</span>
         </div>
@@ -129,8 +138,13 @@ function PredictionForm({ info }) {
 
       <aside className="prediction-result-column">
         <section className={`prediction-result panel${prediction ? ' has-prediction' : ''}`} aria-live="polite">
-          <p className="eyebrow">Model output</p>
-          <h2>{info.target?.label || 'Predicted salary'}</h2>
+          <div className="section-title-group">
+            <span className="section-icon"><Icon name="salary" /></span>
+            <div>
+              <p className="eyebrow">Model output</p>
+              <h2>{info.target?.label || 'Predicted salary'}</h2>
+            </div>
+          </div>
           {prediction ? (
             <>
               <strong className="prediction-value">{currency.format(prediction.predicted_salary_usd)}</strong>

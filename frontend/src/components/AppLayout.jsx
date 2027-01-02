@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useFilters } from '../context/filters'
 import useApi from '../hooks/useApi'
+import Icon from './Icon'
 import RequestState from './RequestState'
 
 const filterFields = [
@@ -21,9 +22,12 @@ function FilterBar() {
   return (
     <section className="filter-bar" aria-label="Dataset filters">
       <div className="filter-heading">
-        <div>
-          <p className="eyebrow">Refine your view</p>
-          <h2>Global filters</h2>
+        <div className="section-title-group">
+          <span className="section-icon"><Icon name="filter" /></span>
+          <div>
+            <p className="eyebrow">Refine your view</p>
+            <h2>Global filters</h2>
+          </div>
         </div>
         {Object.values(filters).some(Boolean) && (
           <button
@@ -76,6 +80,13 @@ export default function AppLayout() {
     '/predict': 'Salary predictor',
     '/roadmap': 'Career roadmap',
   }[location.pathname] || 'Overview'
+  const pageIcon = {
+    '/': 'dashboard',
+    '/explore': 'database',
+    '/assistant': 'sparkles',
+    '/predict': 'chart',
+    '/roadmap': 'route',
+  }[location.pathname] || 'dashboard'
   const pageIntro = {
     '/': 'Explore salary patterns across the job dataset used to train the model.',
     '/explore': 'Browse and compare observed AI job records from the training dataset.',
@@ -103,19 +114,19 @@ export default function AppLayout() {
         <p className="nav-label">Workspace</p>
         <nav className="main-nav" aria-label="Main navigation">
           <NavLink to="/" end className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
-            <span className="nav-icon" aria-hidden="true">⌂</span>Overview
+            <Icon className="nav-icon" name="dashboard" />Overview
           </NavLink>
           <NavLink to="/explore" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
-            <span className="nav-icon" aria-hidden="true">▦</span>Explore data
+            <Icon className="nav-icon" name="database" />Explore data
           </NavLink>
           <NavLink to="/assistant" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
-            <span className="nav-icon" aria-hidden="true">✦</span>Career assistant
+            <Icon className="nav-icon" name="sparkles" />Career assistant
           </NavLink>
           <NavLink to="/predict" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
-            <span className="nav-icon" aria-hidden="true">↗</span>Predict salary
+            <Icon className="nav-icon" name="chart" />Predict salary
           </NavLink>
           <NavLink to="/roadmap" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
-            <span className="nav-icon" aria-hidden="true">⌁</span>Career roadmap
+            <Icon className="nav-icon" name="route" />Career roadmap
           </NavLink>
         </nav>
         <div className="sidebar-foot">
@@ -134,7 +145,7 @@ export default function AppLayout() {
             aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
             aria-pressed={theme === 'dark'}
           >
-            <span aria-hidden="true">{theme === 'light' ? '☾' : '☀'}</span>
+            <Icon name={theme === 'light' ? 'moon' : 'sun'} size={15} />
             <span>{theme === 'light' ? 'Dark mode' : 'Light mode'}</span>
           </button>
         </header>
@@ -144,7 +155,10 @@ export default function AppLayout() {
               <div className="page-heading">
                 <div>
                   <p className="eyebrow">CareerCompass AI · Data intelligence</p>
-                  <h1>{pageTitle}</h1>
+                  <div className="page-title-line">
+                    <span className="page-title-icon"><Icon name={pageIcon} size={19} /></span>
+                    <h1>{pageTitle}</h1>
+                  </div>
                   <p className="page-intro">{pageIntro}</p>
                 </div>
                 <div className="live-tag">

@@ -1,0 +1,69 @@
+/* Colour layer. Loaded after App.css; delete its import in main.jsx to undo. */
+:root {
+  --app-bg:#f3f4f8; --accent:#06bce8; --accent-strong:#0593b8; --accent-soft:#e3f8fd; --accent-border:#aee8f6;
+  --shadow-card:0 8px 24px rgb(38 50 90 / 7%);
+  --c1:linear-gradient(135deg,#c07cf0,#9a5ae6); --c2:linear-gradient(135deg,#4f9be0,#5a6fd8);
+  --c3:linear-gradient(135deg,#ffa873,#fb7f95); --c4:linear-gradient(135deg,#2fc7b0,#1797a6);
+  --c5:linear-gradient(135deg,#f276b0,#c557c9);
+}
+:root[data-theme="dark"] {
+  --app-bg:#040b09; --surface:#0a1613; --surface-raised:#0d1d18; --surface-inset:#08120f;
+  --surface-lavender:#0d221b; --surface-sky:#0c2020; --surface-teal:#0c231c; --surface-rose:#231418; --surface-hero:#0b1d17;
+  --text-strong:#effff8; --text:#b7d3c8; --muted:#7fa093; --border:#17312a; --border-strong:#25493d;
+  --accent:#2be58f; --accent-strong:#5cf0ab; --accent-soft:#0f2d21; --accent-border:#1f5a43; --on-accent:#03140c;
+  --chart-1:#2be58f; --chart-2:#22c7a9; --chart-3:#a6e65a; --chart-4:#5fd3e8; --chart-5:#16a36b;
+  --grid:#16302a; --table-head:#0d1d18; --table-hover:#10261f; --skeleton:#132a23; --chart-hover:rgb(43 229 143 / 10%);
+  --gradient-primary:linear-gradient(135deg,#35eb98,#12b56c); --gradient-brand:linear-gradient(135deg,#35eb98,#0e8f57);
+  --ambient-violet:rgb(43 229 143 / 10%); --ambient-blue:rgb(20 160 110 / 9%); --ambient-teal:rgb(43 229 143 / 6%);
+  --shadow-card:inset 0 1px 0 rgb(160 255 210 / 6%),0 12px 30px rgb(0 0 0 / 35%);
+  --c1:radial-gradient(circle at 90% 0%,#1d9d68,#0a2a1f 70%); --c2:radial-gradient(circle at 10% 100%,#137a5c,#091f19 70%);
+  --c3:radial-gradient(circle at 100% 100%,#22b573,#0b2b1e 65%); --c4:radial-gradient(circle at 0% 0%,#14806f,#08201d 70%);
+  --c5:radial-gradient(circle at 50% 120%,#2aa96a,#0a241b 68%);
+}
+:root body { background:var(--app-bg); }
+
+/* Stat cards */
+:root .kpi-card { position:relative; overflow:hidden; isolation:isolate; border:0; border-radius:14px; background:var(--c1); color:#fff; min-height:150px; }
+:root .kpi-card:nth-child(2) { background:var(--c2); }
+:root .kpi-card:nth-child(3) { background:var(--c3); }
+:root .kpi-card:nth-child(4) { background:var(--c4); }
+:root .kpi-card:nth-child(5) { background:var(--c5); }
+:root .kpi-card::before, :root .kpi-card::after { content:""; position:absolute; z-index:-1; border-radius:50%; background:rgb(255 255 255 / 13%); width:130px; height:130px; right:-45px; top:-40px; }
+:root .kpi-card::after { top:auto; bottom:-70px; right:20px; }
+:root .kpi-card span, :root .kpi-card strong, :root .kpi-card p { color:#fff; }
+:root .kpi-card .kpi-icon { background:rgb(255 255 255 / 24%); color:#fff; }
+:root[data-theme="dark"] .kpi-card { border:1px solid #1f4a39; }
+:root[data-theme="dark"] .kpi-card strong { color:#6dffb8; }
+
+/* Coloured icon boxes */
+:root .section-icon, :root .page-title-icon, :root .insight-symbol, :root .assistant-heading-icon,
+:root .roadmap-hero-icon, :root .roadmap-detail-icon, :root .brand-mark { background:var(--c2); color:#fff; border:0; }
+:root .page-title-icon { background:linear-gradient(135deg,#19d0f0,#0aa6d6); }
+:root .chart-panel:nth-child(2n) .section-icon, :root .model-summary .section-icon { background:var(--c1); }
+:root .chart-panel:nth-child(3n) .section-icon, :root .insight-symbol { background:var(--c3); }
+:root .filter-bar .section-icon, :root .table-panel .section-icon { background:var(--c4); }
+:root .nav-link .nav-icon { box-sizing:border-box; width:28px; height:28px; padding:6px; border-radius:8px; color:#fff; flex:none; }
+:root .nav-link:nth-child(1) .nav-icon { background:#0bb9e3; }
+:root .nav-link:nth-child(2) .nav-icon { background:#9a63e8; }
+:root .nav-link:nth-child(3) .nav-icon { background:#f0679e; }
+:root .nav-link:nth-child(4) .nav-icon { background:#f7934c; }
+:root .nav-link:nth-child(5) .nav-icon { background:#1fb39b; }
+:root[data-theme="dark"] .nav-link .nav-icon { background:#0f2d21; color:#3cf09c; }
+:root[data-theme="dark"] :is(.section-icon,.page-title-icon,.insight-symbol,.assistant-heading-icon,.roadmap-hero-icon,.roadmap-detail-icon,.brand-mark) { background:var(--gradient-primary); color:#03140c; }
+
+/* Surfaces */
+:root .sidebar { background:var(--surface); }
+:root .nav-link.active { background:var(--accent-soft); color:var(--accent-strong); box-shadow:inset 3px 0 var(--accent); }
+:root :is(.panel,.filter-bar) { border-radius:14px; box-shadow:var(--shadow-card); }
+:root :is(.chart-panel,.table-panel,.prediction-form,.model-summary) { border-top:3px solid #9a63e8; }
+:root .chart-panel:nth-child(2n) { border-top-color:#0bb9e3; }
+:root .chart-panel:nth-child(3n) { border-top-color:#fb8b87; }
+:root .insight-banner { background:linear-gradient(120deg,#f3eaff,#e4f7fd); border:0; }
+:root[data-theme="dark"] .insight-banner { background:var(--c3); }
+:root[data-theme="dark"] :is(.panel,.filter-bar) { background:linear-gradient(160deg,#0e201a,#08130f 60%); border:1px solid var(--border); }
+:root[data-theme="dark"] .main-area { background:radial-gradient(900px 420px at 85% -5%,rgb(30 200 120 / 18%),transparent 70%),var(--app-bg); }
+:root .suggestion-chip:nth-child(1) { background:var(--c1); color:#fff; border:0; }
+:root .suggestion-chip:nth-child(2) { background:var(--c2); color:#fff; border:0; }
+:root .suggestion-chip:nth-child(3) { background:var(--c3); color:#fff; border:0; }
+:root .suggestion-chip:nth-child(4) { background:var(--c4); color:#fff; border:0; }
+:root .suggestion-chip * { color:inherit; }

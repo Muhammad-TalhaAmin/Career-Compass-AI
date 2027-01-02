@@ -1,6 +1,7 @@
 import {
   Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts'
+import Icon from './Icon'
 
 const money = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -13,9 +14,12 @@ export default function SalaryChart({ title, data }) {
   return (
     <section className="panel chart-panel">
       <div className="panel-heading">
-        <div>
-          <p className="eyebrow">Compensation breakdown</p>
-          <h2>{title}</h2>
+        <div className="panel-title-group">
+          <span className="section-icon"><Icon name="chart" /></span>
+          <div>
+            <p className="eyebrow">Compensation breakdown</p>
+            <h2>{title}</h2>
+          </div>
         </div>
         <span className="chart-unit">Average salary · USD</span>
       </div>
