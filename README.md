@@ -4,12 +4,12 @@
 
 **Explore the global AI & data job market, estimate salaries, and ask grounded career questions.**
 
-[Live Dashboard](#submission-links) · [Features](#features) · [Architecture](#architecture) · [Setup](#local-setup) · [Results](#key-findings)
+[Live Dashboard](https://career-compass-ai-amn3.onrender.com) · [Features](#features) · [Architecture](#architecture) · [Local setup](#local-setup) · [Model results](#key-findings)
 
 </div>
 
-> **Semester Project:** Introduction to Data Science  
-> **Student:** Muhammad Talha Amin  
+> **Project:** Introduction to Data Science<br>
+> **Creator:** M. Talha Amin<br>
 > **Repository:** [Muhammad-TalhaAmin/Career-Compass-AI](https://github.com/Muhammad-TalhaAmin/Career-Compass-AI)
 
 ---
@@ -18,7 +18,7 @@
 
 CareerCompass AI is a full-stack data science project for exploring AI and data careers worldwide. It combines data cleaning, EDA, machine learning, interactive dashboards, and a source-citing RAG career assistant.
 
-The dataset contains **90,000 records**, **35 columns**, **12 countries**, **8 job roles**, and records for **2020–2026**.
+The cleaned dataset contains **90,000 records**, **35 columns**, **12 countries**, **8 job roles**, and records from **2020–2026**.
 
 ### Dataset
 
@@ -68,7 +68,7 @@ and returns stages, prerequisite edges, suggested projects, retrieved learning l
 PDF page references. The endpoint uses the existing FAISS index and Groq configuration,
 and does not assign durations unless the source supports them. Roadmap completion is saved
 in the browser for the selected role. For deployment, set `VITE_API_URL` to the FastAPI
-service and include the Vercel site origin in backend `ALLOWED_ORIGINS`; keep `GROQ_API_KEY`
+service and include the frontend origin in backend `ALLOWED_ORIGINS`; keep `GROQ_API_KEY`
 only in the backend environment.
 
 <details>
@@ -115,23 +115,28 @@ flowchart TB
 |---|---|---|
 | Data analysis | Python, Pandas, NumPy | Cleaning, statistics, feature preparation |
 | Visualization | Matplotlib, Seaborn | 10+ analytical EDA charts |
-| Machine learning | Scikit-learn | Linear Regression baseline and salary prediction |
+| Machine learning | Scikit-learn | Linear Regression baseline and Random Forest salary prediction |
 | Retrieval | LangChain, FAISS | Career-document retrieval, source citation, and roadmap context |
 | Backend | FastAPI | Data APIs, analytics, prediction, chat, and roadmap generation |
 | Frontend | React, Recharts, React Flow | Filters, dashboards, prediction, chat, and interactive roadmaps |
-| Deployment | Docker, Render | Containerized backend and hosted frontend/backend |
+| Deployment | Docker, Render | Containerized backend and deployed dashboard |
 
 ---
 
 ## Key Findings
 
-- **Experience is the strongest legitimate salary driver:** average pay rises from about **$61k** for Entry roles to **$142k** for Lead roles.
-- **Country matters:** the USA has the highest average in the dataset at about **$133k**, while India is about **$43k**.
-- **Role matters moderately:** Data Analyst has the lowest median salary, around **$63k**, while Research Scientist is highest at around **$100k**.
-- **Industry, work mode, company size, education, specialization, and year have little variation**—all differ by less than 3% on average.
-- **Salaries are right-skewed:** mean = **$96.5k**, median = **$87.5k**.
-- **Salary-related outcomes are excluded from the model** to prevent data leakage, including bonus, employee satisfaction, and job-security fields.
-- The initial Linear Regression model achieved **R² = 0.88** on the test set.
+- **Experience years are the model's most influential input:** the Random Forest assigns it 56.4% of feature importance. Feature importance is not evidence of causation.
+- **Country averages vary in this dataset:** the USA averages about **$133k**, compared with about **$43k** for India.
+- **Role medians vary:** Data Analyst is lowest at about **$63k**, while Research Scientist is highest at about **$100k**.
+- **Salaries are right-skewed:** the mean is about **$96.5k** and the median about **$87.5k**.
+- **Salary-related outcomes are excluded from the model** to prevent leakage, including bonus, employee satisfaction, and job-security fields.
+
+The saved evaluation metrics use a held-out test set of 18,000 records:
+
+| Model | MAE (USD) | RMSE (USD) | R² |
+|---|---:|---:|---:|
+| Linear Regression | 11,795 | 15,001 | 0.883 |
+| Random Forest | 9,440 | 12,080 | 0.924 |
 
 <details>
 <summary><b>View project methodology</b></summary>
@@ -149,86 +154,106 @@ flowchart TB
 
 ---
 
-## Current Project Structure
+## Project Structure
 
 ```text
-Semester Project_IDS/
-├── data_cleaning.ipynb
-├── eda.ipynb
-├── model_training.ipynb
-├── guidlines.txt
-├── Semester Project(IDS).pdf
-└── Data/
-    ├── global_ai_jobs_messy.csv
-    ├── global_ai_jobs_cleaned.csv
-    └── cleaned_global_ai_jobs_1.csv
+Career-Compass-AI/
+├── backend/
+│   ├── Data/                 # Source and cleaned job datasets
+│   ├── Notebooks/            # Cleaning, EDA, and model-training notebooks
+│   ├── faiss_index/          # Prebuilt document index
+│   ├── knowledge/pdfs/       # Career and reference documents
+│   ├── models/               # Salary model and evaluation metrics
+│   ├── Dockerfile
+│   ├── main.py               # FastAPI application
+│   ├── roadmap.py
+│   ├── rag.py
+│   └── requirements.txt
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   ├── .env.example
+│   └── package.json
+└── README.md
 ```
 
-The React frontend, FastAPI backend, RAG implementation, Docker configuration, and deployed demo should be added in later project folders.
+The backend serves the analytics, prediction, assistant, and roadmap APIs. The frontend is a
+Vite-powered React application that consumes those APIs.
 
 ---
 
 ## Local Setup
+
+### Requirements
+
+- Python 3.12
+- Node.js and npm
+- Docker (optional, for running the backend as a container)
+- A Groq API key for LLM-generated assistant responses and roadmaps
 
 ### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Muhammad-TalhaAmin/Career-Compass-AI.git
 cd Career-Compass-AI
-cd "Semester Project_IDS"
 ```
 
-### 2. Create a virtual environment
+### 2. Start the backend
 
-**Windows**
+Create and activate a Python virtual environment, then install the backend dependencies:
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\activate
-python -m pip install --upgrade pip
+cd backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item env.example .env
 ```
 
-**macOS/Linux**
+On macOS or Linux, use `python3.12 -m venv .venv`, activate with
+`source .venv/bin/activate`, and copy the environment template with `cp env.example .env`.
+Set `GROQ_API_KEY` in `backend/.env` to enable LLM-generated responses and roadmaps. Then,
+from the `backend` directory, start the API:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
+uvicorn main:app --reload
 ```
 
-### 3. Install notebook dependencies
+The API is available at `http://127.0.0.1:8000`; interactive API documentation is at
+`http://127.0.0.1:8000/docs`.
+
+### 3. Start the frontend
+
+In a second terminal:
 
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn jupyter
+cd frontend
+npm ci
 ```
 
-### 4. Open the notebooks
+Copy `frontend/.env.example` to `frontend/.env` (PowerShell: `Copy-Item .env.example .env`;
+macOS/Linux: `cp .env.example .env`) and keep `VITE_API_URL` pointed at
+`http://127.0.0.1:8000`. Start the development server:
 
 ```bash
-jupyter notebook
+npm run dev
 ```
 
-Run notebooks in this order:
+Open the local URL printed by Vite (normally `http://localhost:5173`). The backend's
+`ALLOWED_ORIGINS` must include the frontend origin; the supplied backend template allows
+`http://localhost:5173`.
 
-1. `data_cleaning.ipynb`
-2. `eda.ipynb`
-3. `model_training.ipynb`
+### Optional: Run the backend with Docker
 
-<details>
-<summary><b>Future full-stack setup</b></summary>
+From the repository root, create `backend/.env` from `backend/env.example`, set the
+environment values, then build and run the backend:
 
-After the backend and frontend are created, use separate environment files:
-
-```text
-backend/.env
-frontend/.env
+```bash
+docker build -t career-compass-api ./backend
+docker run --rm --name career-compass-api --env-file backend/.env -p 8000:8000 career-compass-api
 ```
 
-Never commit API keys or passwords. Add an `.env.example` file containing variable names only.
-
-The final stack will support Docker-based local execution and separate Render services for the React static site and FastAPI web service.
-
-</details>
+Do not commit either `.env` file or API keys. Only the example environment files belong in Git.
 
 ---
 
@@ -237,10 +262,9 @@ The final stack will support Docker-based local execution and separate Render se
 | Submission item | Link |
 |---|---|
 | GitHub repository | [View repository](https://github.com/Muhammad-TalhaAmin/Career-Compass-AI) |
-| Live dashboard | **Add Render URL** |
-| LinkedIn project post | **Add LinkedIn post URL** |
+| Live dashboard | [Open CareerCompass AI](https://career-compass-ai-amn3.onrender.com) |
 
-> The Render free tier may take time to wake up after inactivity. Numeric and career-assistant features should be tested after the backend is warm.
+The hosted service may take a short time to wake after inactivity.
 
 ---
 
@@ -249,21 +273,21 @@ The final stack will support Docker-based local execution and separate Render se
 <details open>
 <summary><b>Dashboard preview</b></summary>
 
-> Add a dashboard screenshot after deployment.
+Open the [live dashboard](https://career-compass-ai-amn3.onrender.com) to view the current interface.
 
 </details>
 
 <details>
 <summary><b>Salary predictor</b></summary>
 
-> Add a screenshot showing a prediction, model metric, and limitation note.
+Choose **Predict salary** in the live dashboard to try the predictor.
 
 </details>
 
 <details>
 <summary><b>RAG assistant</b></summary>
 
-> Add a screenshot showing a cited answer and retrieved sources.
+Choose **Career assistant** in the live dashboard to explore answers with retrieved sources.
 
 </details>
 
@@ -273,18 +297,6 @@ The final stack will support Docker-based local execution and separate Render se
 
 - The dataset is likely synthetic: balanced categories and flat yearly salaries may not represent real market behavior.
 - Predictions are estimates for this dataset and should not be treated as compensation offers or career guarantees.
-- MAE and RMSE should be reported alongside R² in the final model section.
 - Country, role, and experience patterns do not establish causation.
-- A RAG answer should disclose when information comes from a document versus a dataset calculation.
-
----
-
-## Team and Academic Context
-
-This is a team-friendly, individual-evaluation-ready semester project. Both team members should be able to explain the cleaning decisions, EDA findings, model pipeline, API endpoints, RAG retrieval, deployment, and source code.
-
----
-
-## License
-
-Add a license only if you want reuse permissions. Kaggle dataset terms and any source documents should be reviewed before redistribution.
+- Assistant responses are grounded in retrieved documents or dataset calculations; review cited
+  sources and treat generated guidance as informational, not a guarantee.
