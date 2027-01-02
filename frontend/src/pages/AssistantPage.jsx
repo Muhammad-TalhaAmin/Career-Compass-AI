@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { ApiError, apiRequest } from '../api/client'
+import Icon from '../components/Icon'
 
 const DataChart = lazy(() => import('../components/AssistantDataChart'))
 
@@ -250,7 +251,7 @@ export default function AssistantPage() {
     <section className="assistant-page" aria-label="AI Career Assistant">
       <div className="assistant-header">
         <div className="assistant-heading">
-          <div className="assistant-heading-icon" aria-hidden="true">✦</div>
+          <div className="assistant-heading-icon"><Icon name="sparkles" size={20} /></div>
           <div>
             <h1>AI Career Assistant</h1>
             <p>Grounded career insights, shaped around your next move.</p>

@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { useFilters } from '../context/filters'
 import useApi from '../hooks/useApi'
+import Icon from '../components/Icon'
 import RequestState from '../components/RequestState'
 
 const SalaryChart = lazy(() => import('../components/SalaryChart'))
@@ -17,7 +18,7 @@ function KpiCard({ label, value, detail, icon }) {
     <article className="kpi-card">
       <div className="kpi-top">
         <span>{label}</span>
-        <span className="kpi-icon" aria-hidden="true">{icon}</span>
+        <span className="kpi-icon"><Icon name={icon} size={16} /></span>
       </div>
       <strong>{value}</strong>
       <p>{detail}</p>
@@ -29,11 +30,11 @@ function OverviewContent({ stats, visualizations }) {
   return (
     <>
       <div className="kpi-grid">
-        <KpiCard label="Total records" value={stats.total_records.toLocaleString('en-US')} detail="Matching dataset entries" icon="▤" />
-        <KpiCard label="Average salary" value={currency.format(stats.avg_salary)} detail="Across selected records" icon="$" />
-        <KpiCard label="Median salary" value={currency.format(stats.median_salary)} detail="Middle salary value" icon="↔" />
-        <KpiCard label="Top-paying country" value={stats.top_country} detail="Highest average salary" icon="⌖" />
-        <KpiCard label="Top-paying role" value={stats.top_role} detail="Highest average salary" icon="↗" />
+        <KpiCard label="Total records" value={stats.total_records.toLocaleString('en-US')} detail="Matching dataset entries" icon="records" />
+        <KpiCard label="Average salary" value={currency.format(stats.avg_salary)} detail="Across selected records" icon="salary" />
+        <KpiCard label="Median salary" value={currency.format(stats.median_salary)} detail="Middle salary value" icon="median" />
+        <KpiCard label="Top-paying country" value={stats.top_country} detail="Highest average salary" icon="globe" />
+        <KpiCard label="Top-paying role" value={stats.top_role} detail="Highest average salary" icon="briefcase" />
       </div>
       <Suspense fallback={<div className="chart-loading" role="status">Preparing charts…</div>}>
         <div className="chart-grid overview-charts">
@@ -43,7 +44,7 @@ function OverviewContent({ stats, visualizations }) {
         <DatasetCharts {...visualizations} />
       </Suspense>
       <section className="insight-banner">
-        <div className="insight-symbol" aria-hidden="true">✦</div>
+        <div className="insight-symbol"><Icon name="lightbulb" /></div>
         <div>
           <p className="eyebrow">Key findings</p>
           <h2>{stats.top_country} leads average compensation, while {stats.top_role} is the highest-paying role.</h2>

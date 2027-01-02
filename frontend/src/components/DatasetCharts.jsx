@@ -3,6 +3,7 @@ import {
   Scatter, ScatterChart, Tooltip, XAxis, YAxis,
 } from 'recharts'
 import RequestState from './RequestState'
+import Icon from './Icon'
 
 const currency = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -15,13 +16,16 @@ const roleColors = [
   'var(--chart-5)', 'var(--chart-6)', 'var(--chart-7)', 'var(--chart-8)',
 ]
 
-function ChartCard({ title, eyebrow, detail, children, className = '' }) {
+function ChartCard({ title, eyebrow, detail, children, className = '', icon = 'chart' }) {
   return (
     <section className={`panel chart-panel data-chart ${className}`}>
       <div className="panel-heading">
-        <div>
-          <p className="eyebrow">{eyebrow}</p>
-          <h2>{title}</h2>
+        <div className="panel-title-group">
+          <span className="section-icon"><Icon name={icon} /></span>
+          <div>
+            <p className="eyebrow">{eyebrow}</p>
+            <h2>{title}</h2>
+          </div>
         </div>
         {detail && <span className="chart-unit">{detail}</span>}
       </div>
@@ -32,7 +36,7 @@ function ChartCard({ title, eyebrow, detail, children, className = '' }) {
 
 function SalaryDistribution({ request }) {
   return (
-    <ChartCard title="Salary distribution" eyebrow="Target variable" detail="Observed records · USD">
+    <ChartCard title="Salary distribution" eyebrow="Target variable" detail="Observed records · USD" icon="distribution">
       <RequestState loading={request.loading} error={request.error} retry={request.retry}>
         <div className="chart-container" role="img" aria-label="Histogram of salaries in the filtered training dataset">
           <ResponsiveContainer width="100%" height="100%">
@@ -58,7 +62,7 @@ function SalaryDistribution({ request }) {
 function RoleDistribution({ request }) {
   const items = request.data?.items || []
   return (
-    <ChartCard title="Records by job role" eyebrow="Career landscape" detail="Share of filtered records">
+    <ChartCard title="Records by job role" eyebrow="Career landscape" detail="Share of filtered records" icon="roles">
       <RequestState loading={request.loading} error={request.error} retry={request.retry}>
         <div className="chart-container donut-container" role="img" aria-label="Donut chart showing the share of records by job role">
           <ResponsiveContainer width="100%" height="100%">
@@ -82,7 +86,7 @@ function RoleDistribution({ request }) {
 function RoleSalary({ request }) {
   const items = request.data?.items || []
   return (
-    <ChartCard title="Salary by job role" eyebrow="Target comparison" detail="Mean and median · USD">
+    <ChartCard title="Salary by job role" eyebrow="Target comparison" detail="Mean and median · USD" icon="compare">
       <RequestState loading={request.loading} error={request.error} retry={request.retry}>
         <div className="chart-container role-salary-container" role="img" aria-label="Average and median salaries by job role">
           <ResponsiveContainer width="100%" height="100%">
@@ -106,7 +110,7 @@ function RoleSalary({ request }) {
 function SalaryScatter({ request }) {
   const data = request.data
   return (
-    <ChartCard title="Experience and salary" eyebrow="Feature relationship" detail="Real job records · USD">
+    <ChartCard title="Experience and salary" eyebrow="Feature relationship" detail="Real job records · USD" icon="scatter">
       <RequestState loading={request.loading} error={request.error} retry={request.retry}>
         <div className="chart-container" role="img" aria-label="Scatterplot of observed salary against experience years">
           <ResponsiveContainer width="100%" height="100%">
@@ -152,7 +156,7 @@ function SalaryBoxPlot({ request }) {
   const items = request.data?.items || []
   if (!items.length) {
     return (
-      <ChartCard title="Salary by experience level" eyebrow="Five-number summary" detail="Observed salaries · USD">
+      <ChartCard title="Salary by experience level" eyebrow="Five-number summary" detail="Observed salaries · USD" icon="boxplot">
         <RequestState loading={request.loading} error={request.error} retry={request.retry}>
           <div className="empty-state">No salary summaries are available for these filters.</div>
         </RequestState>
@@ -165,7 +169,7 @@ function SalaryBoxPlot({ request }) {
   const position = (value) => `${((value - minimum) / spread) * 100}%`
 
   return (
-    <ChartCard title="Salary by experience level" eyebrow="Five-number summary" detail="Observed salaries · USD">
+    <ChartCard title="Salary by experience level" eyebrow="Five-number summary" detail="Observed salaries · USD" icon="boxplot">
       <RequestState loading={request.loading} error={request.error} retry={request.retry}>
         <div className="boxplot-list" role="img" aria-label="Box and whisker summaries of salaries by experience level">
           {items.map((item) => (
@@ -197,7 +201,7 @@ function SalaryBoxPlot({ request }) {
 function CorrelationHeatmap({ request }) {
   const { columns = [], matrix = [] } = request.data || {}
   return (
-    <ChartCard title="Numeric feature correlations" eyebrow="Dataset relationships" detail="Pearson r · selected features">
+    <ChartCard title="Numeric feature correlations" eyebrow="Dataset relationships" detail="Pearson r · selected features" icon="correlation">
       <RequestState loading={request.loading} error={request.error} retry={request.retry}>
         <div className="heatmap-wrap">
           <table className="heatmap-table">
@@ -241,7 +245,7 @@ function CorrelationHeatmap({ request }) {
 function FeatureImportance({ request }) {
   const items = request.data?.feature_importance || []
   return (
-    <ChartCard title="What influences the model" eyebrow="Random Forest · feature importance" detail="Relative importance · not confidence">
+    <ChartCard title="What influences the model" eyebrow="Random Forest · feature importance" detail="Relative importance · not confidence" icon="model">
       <RequestState loading={request.loading} error={request.error} retry={request.retry}>
         <div className="chart-container importance-container" role="img" aria-label="Relative feature importance reported by the trained Random Forest model">
           <ResponsiveContainer width="100%" height="100%">

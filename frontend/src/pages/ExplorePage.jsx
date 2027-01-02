@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import RequestState from '../components/RequestState'
 import { useFilters } from '../context/filters'
 import useApi from '../hooks/useApi'
+import Icon from '../components/Icon'
 
 const columns = [
   { key: 'year', label: 'Year' },
@@ -63,8 +64,13 @@ export default function ExplorePage() {
       <div className="panel table-panel">
         <div className="table-toolbar">
           <div>
-            <p className="eyebrow">Dataset browser</p>
-            <h2>AI job records</h2>
+            <div className="section-title-group">
+              <span className="section-icon"><Icon name="table" /></span>
+              <div>
+                <p className="eyebrow">Dataset browser</p>
+                <h2>AI job records</h2>
+              </div>
+            </div>
             <p className="table-summary">
               {records.loading ? 'Loading matching records…' : `${(records.data?.total || 0).toLocaleString('en-US')} matching rows`}
               {records.data?.total > 0 && ` · Page ${records.data.page.toLocaleString('en-US')} of ${totalPages.toLocaleString('en-US')}`}
@@ -72,7 +78,7 @@ export default function ExplorePage() {
           </div>
           <label className="search-field">
             <span className="sr-only">Search records</span>
-            <span className="search-icon" aria-hidden="true">⌕</span>
+            <Icon className="search-icon" name="search" size={16} />
             <input
               type="search"
               value={search}
